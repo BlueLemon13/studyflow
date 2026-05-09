@@ -47,12 +47,14 @@ function AssignmentDetailContent() {
     );
   }
 
+  const currentAssignment = assignment;
+
   function toggleStep(id: string) {
-    const completed = new Set(assignment.completedStepIds);
+    const completed = new Set(currentAssignment.completedStepIds);
     if (completed.has(id)) completed.delete(id);
     else completed.add(id);
     const list = Array.from(completed);
-    updateAssignment(assignment.id, {
+    updateAssignment(currentAssignment.id, {
       completedStepIds: list,
       progressPercent: progressFromSteps(list, stepIds),
     });
@@ -70,17 +72,17 @@ function AssignmentDetailContent() {
             Dashboard
           </Link>
           <div className="flex flex-wrap gap-2">
-            <Badge>{assignment.subject}</Badge>
-            <Badge>{assignment.priority} priority</Badge>
+            <Badge>{currentAssignment.subject}</Badge>
+            <Badge>{currentAssignment.priority} priority</Badge>
           </div>
-          <h1 className="text-3xl font-semibold tracking-tight">{assignment.title}</h1>
-          <p className="max-w-2xl text-sm text-white/60">{assignment.plan.summary}</p>
+          <h1 className="text-3xl font-semibold tracking-tight">{currentAssignment.title}</h1>
+          <p className="max-w-2xl text-sm text-white/60">{currentAssignment.plan.summary}</p>
         </div>
         <div className="flex gap-2">
           <Button
             variant="danger"
             onClick={() => {
-              removeAssignment(assignment.id);
+              removeAssignment(currentAssignment.id);
               router.replace("/dashboard");
             }}
           >
@@ -118,7 +120,7 @@ function AssignmentDetailContent() {
             <BookOpenCheck className="h-4 w-4" />
             Assignment intelligence
           </div>
-          <RatingOverview ratings={assignment.ratings} />
+          <RatingOverview ratings={currentAssignment.ratings} />
           <p className="text-xs text-white/45">
             Ratings are estimates to help you pace — adjust sessions to how you actually work.
           </p>
@@ -133,8 +135,8 @@ function AssignmentDetailContent() {
               Step-by-step checklist
             </div>
             <ul className="space-y-3">
-              {assignment.plan.steps.map((step) => {
-                const done = assignment.completedStepIds.includes(step.id);
+              {currentAssignment.plan.steps.map((step) => {
+                const done = currentAssignment.completedStepIds.includes(step.id);
                 return (
                   <li key={step.id}>
                     <button
@@ -178,9 +180,9 @@ function AssignmentDetailContent() {
               </div>
               <div className="flex items-center gap-2 text-sm text-white/85">
                 <CalendarClock className="h-4 w-4 text-[color:var(--accent)]" />
-                {format(new Date(assignment.dueDate), "PPpp")}
+                {format(new Date(currentAssignment.dueDate), "PPpp")}
               </div>
-              <p className="text-xs text-white/45">{assignment.plan.timelineEndHint}</p>
+              <p className="text-xs text-white/45">{currentAssignment.plan.timelineEndHint}</p>
             </Card>
 
             <Card className="space-y-3">
@@ -188,7 +190,7 @@ function AssignmentDetailContent() {
                 Research angles
               </div>
               <ul className="space-y-2 text-sm text-white/70">
-                {assignment.plan.researchTopics.map((t) => (
+                {currentAssignment.plan.researchTopics.map((t) => (
                   <li key={t} className="flex gap-2">
                     <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-[color:var(--accent)]" />
                     {t}
@@ -197,19 +199,19 @@ function AssignmentDetailContent() {
               </ul>
             </Card>
 
-            {assignment.plan.essayStructureHint && (
+            {currentAssignment.plan.essayStructureHint && (
               <Card className="space-y-2">
                 <div className="text-xs font-medium uppercase tracking-wide text-white/45">
                   Outline hint (headings only)
                 </div>
                 <p className="text-sm leading-relaxed text-white/70">
-                  {assignment.plan.essayStructureHint}
+                  {currentAssignment.plan.essayStructureHint}
                 </p>
               </Card>
             )}
 
             <Card>
-              <p className="text-xs leading-relaxed text-white/50">{assignment.plan.planningNotes}</p>
+              <p className="text-xs leading-relaxed text-white/50">{currentAssignment.plan.planningNotes}</p>
             </Card>
           </div>
         </div>
@@ -227,7 +229,7 @@ function AssignmentDetailContent() {
                 Milestones
               </div>
               <ol className="mt-3 space-y-3">
-                {assignment.plan.milestones.map((m, i) => (
+                {currentAssignment.plan.milestones.map((m, i) => (
                   <li key={m} className="flex gap-3 text-sm text-white/75">
                     <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-white/[0.1] text-[11px] text-white/55">
                       {i + 1}
@@ -242,7 +244,7 @@ function AssignmentDetailContent() {
                 Suggested study sessions
               </div>
               <ul className="mt-3 space-y-3">
-                {assignment.plan.studySessions.map((s) => (
+                {currentAssignment.plan.studySessions.map((s) => (
                   <li
                     key={s.id}
                     className="rounded-2xl border border-white/[0.08] bg-black/25 px-4 py-3 text-sm"
